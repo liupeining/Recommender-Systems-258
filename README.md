@@ -22,8 +22,6 @@ Steps 1 and 2 look at what is in a review. Step 3 ignores the item itself and on
 
 ## Visual guide
 
-I made these animations while relearning the course. Feel free to use them in your own notes or slides. If you do, a link to this repo would be lovely. 😊
-
 Numbers marked as real come from my 2023 answers. The rest are small invented examples.
 
 ### 1. Predict a number
