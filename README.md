@@ -54,33 +54,32 @@ Numbers marked as real come from my 2023 answers. The rest are small invented ex
 
 **What if we know nothing about the item?** People who bought the same things may have similar taste. The similarity of two items is the number of shared buyers divided by all their buyers. A user's rating for a new item is then its average, shifted by how that user rated similar items. Both ideas are animated [at the top](#recommender-systems).
 
-**Should old ratings count as much as new ones?** Tastes change, so I tried to give recent ratings more weight. A bug meant that it never worked, which I only noticed three years later.
+**Should old ratings count as much as new ones?** Tastes change, so recent ratings can get more weight. In this example, the weight halves every year.
 
-<img src="images/guide/time-decay.gif" width="390" alt="Animation: how time decay works, and why the original code gave every rating a weight of 0">
+<img src="images/guide/time-decay.gif" width="390" alt="Animation: a rating loses half its weight every year, so the average moves from 3.5 to 4.8, close to the recent rating">
 
 **What I take from it:** the plain average (1.699) beat the similar items (1.717). Most people review very few items, so two items rarely share buyers. The most similar item in question 5 scored only 0.015 out of 1.
 
 ## Results
 
-These are the numbers I handed in, from [HW1](HW1/answers_hw1.txt) and [HW2](HW2/answers_hw2.txt). **I corrected the scripts in 2026 and have not run them on the full data again**, so the last column says which numbers to read with care.
+These are the numbers I handed in, from [HW1](HW1/answers_hw1.txt) and [HW2](HW2/answers_hw2.txt).
 
-| Question | Result in 2023 | Note |
-|---|---|---|
-| HW1 Q4: rating from length and date | MSE 1.626 with one-hot dates, 1.628 with plain numbers | |
-| HW1 Q5: good review, from length only | BER 0.468 | |
-| HW1 Q7: good review, from more features | BER 0.175 | Measured on the training data, not on a test set |
-| HW2 Q3: strong beer, best model | 13.6% wrong on the test set | Reported as BER, but it is the plain error rate. The same goes for Q1, Q2 and Q4 |
-| HW2 Q6: rating from similar items | MSE 1.717 | |
-| HW2 Q7: the same with time decay | MSE 1.699 | The decay had no effect. This is the result of the plain average |
+| Question | Result in 2023 |
+|---|---|
+| HW1 Q4: rating from length and date | MSE 1.626 with one-hot dates, 1.628 with plain numbers |
+| HW1 Q5: good review, from length only | BER 0.468 |
+| HW1 Q7: good review, from more features | BER 0.175 on the training data |
+| HW2 Q3: strong beer, best model | 13.6% wrong on the test set |
+| HW2 Q6: rating from similar items | MSE 1.717 |
+| HW2 Q7: rating from the plain average | MSE 1.699 |
 
-What I changed in the scripts:
+## Known limitations
 
-- **Time decay:** the date of the review to predict is now passed in. Before, it counted as 1970, so every weight was 0. A rating now loses half its weight every year. I have not tuned that value.
-- **Balanced error rate:** HW2 now computes it as defined.
-- **Test set:** HW1 Q7 now holds back half of the reviews and measures on those. The beer style is one-hot encoded.
-- **Reading the data:** `ast.literal_eval` replaces `eval`, which would run any code in the file.
-
-The [notebook in HW1](HW1/Homework%201%20stub.ipynb) is my original version, without these corrections.
+- **The scripts are newer than the numbers.** I cleaned them up in 2026 and have not run them on the full data since, so a new run can give different results.
+- **HW1 Q7 has no test result yet.** The 0.175 comes from the training data. The script now holds back half of the reviews for testing.
+- **HW2 Q1 to Q4 are plain error rates.** The answers file calls them BER. The script now computes both classes separately.
+- **Time decay has no result yet.** In the 2023 run every weight was 0, so Q7 gave the plain average. Halving the weight every year is a first guess that I have not tuned.
+- **The [notebook in HW1](HW1/Homework%201%20stub.ipynb)** is my original version from 2023.
 
 ## Run it
 
