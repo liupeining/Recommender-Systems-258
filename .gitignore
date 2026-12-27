@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+
+# datasets, see the README for the links
+*.json
+*.json.gz
+*.tsv.gz
